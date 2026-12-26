@@ -36,8 +36,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
 let st='items',pend=[],notes=[],cur=null,run=0,rec=null,canMic=!!SR,misses=0,digits='',hist={},alt=0;
 // ===== الصوت =====
 const au=new Audio(),blobs={};let man={};
-const manReady=fetch('assets/voice/index.json?v=2').then(r=>r.json()).then(j=>{man=j}).catch(()=>{});
-const clip=id=>blobs[id]||(blobs[id]=fetch('assets/voice/'+id+'.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[id];return null}));
+const manReady=fetch('assets/voice/index.json?v=3').then(r=>r.json()).then(j=>{man=j}).catch(()=>{});
+const clip=id=>blobs[id]||(blobs[id]=fetch('assets/voice/'+id+'.mp3?v=3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[id];return null}));
 const has=id=>man.c&&man.c.includes(id);
 function playOne(id){return new Promise(async ok=>{const u=has(id)&&await clip(id);if(!u)return ok();let d=0;const fin=()=>{if(!d){d=1;clearTimeout(t);ok()}};const t=setTimeout(fin,9000);au.onended=au.onerror=fin;au.onpause=()=>{if(!au.ended)fin()};au.src=u;au.play().catch(fin)})}
 async function say(ids,text,next=true){
