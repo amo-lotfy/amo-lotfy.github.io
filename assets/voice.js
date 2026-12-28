@@ -69,7 +69,7 @@ function q_(ids,text){lastQ={ids,text};return say(ids,text)}
 function money(n){n=Math.round(n);const o=[];if(n<1||n>2999)return [];const k=n/1000|0,h=(n%1000)/100|0,r=n%100;if(k)o.push((h||r?'k':'K')+k);if(h)o.push((r?'h':'H')+h);if(r)o.push('m'+r);return o}
 // الشخصية اللي مكان المايك بتتغير حسب الصنف اللي بيتكلم عليه الزبون
 let chr='';
-function setChar(x){const it=x&&!x.id&&P.ITEMS.find(a=>a.k===x.k&&a.i===x.i),id=it?VoiceChars.of(it.k,it.name,x.l||x.o&&x.o.l||''):x&&x.id||'chef';if(id===chr)return;chr=id;const o=$('vMic').querySelector('svg.c');if(o)o.remove();$('vMic').insertAdjacentHTML('afterbegin',VoiceChars.svg(id))}
+function setChar(x){const it=x&&!x.id&&P.ITEMS.find(a=>a.k===x.k&&a.i===x.i),id=it?VoiceChars.of(it.k,it.name,x.l||x.o&&x.o.l||''):x&&x.id||'chef';if(id===chr)return;chr=id;const o=$('vMic').querySelector('svg.c');if(o)o.remove();$('vMic').insertAdjacentHTML('afterbegin',VoiceChars.svg(id));VoiceChars.burst($('vMic'),id)}
 const first=x=>{if(!x)return null;if(x.ask!=='cat'&&x.ask!=='item')return x;if(x.ch&&x.ch.every(c=>c.k===x.ch[0].k))return x.ch[0];const id=VoiceChars.word([x.cat||'',...(x.ws||[])].join(' '));return id?{id}:x.ch?x.ch[0]:P.list(x.cat)[0]};
 function who(){if(cur&&['size','cat','item'].includes(st))return first(cur);if(st==='offer')return first(offer);if(st==='find')return {id:VoiceChars.word(fq)||VoiceChars.of(found[0].k,found[0].name)};const l=lastId.split('|');return l[1]?{k:l[0],i:+l[1],l:l[2]}:null}
 function ui(m){$('vMic').className='v-mic '+m;$('vHint').textContent=m==='on'?'سامعك… اتكلم':m==='talk'?'دوس على المايك لو عايز تقاطعني':canMic?'دوس على المايك واتكلم':'المايك مش شغال هنا. اكتب طلبك تحت، أو افتح الموقع من Safari أو Chrome'}
@@ -250,7 +250,7 @@ function hang(){gate++;clearInterval(tick);t0=0;if(ac){ac.close().catch(()=>{});
 window.callLog=()=>log.filter(x=>x.w==='الزبون').map(x=>'- '+x.t).join('\n').slice(0,700);
 function tone(){try{ac=new (window.AudioContext||window.webkitAudioContext)();[0,1.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.frequency.value=425;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.12,n+.03);g.gain.setValueAtTime(.12,n+.95);g.gain.linearRampToValueAtTime(0,n+1);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+1)})}catch(e){}}
 const AV='<img class="v-av" src="assets/img/logo-hero.webp" alt="">',PH='<svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>';
-function open_(){hang();run++;stopRec();log=[];$('vLive').hidden=true;$('vG').hidden=false;$('vEnd').textContent='إلغاء';$('vTm').className='';$('vTm').textContent='اطلب بمكالمة من الموقع';openOv('vOv');askNum()}
+function open_(){hang();run++;stopRec();log=[];$('vLive').hidden=true;$('vG').hidden=false;$('vEnd').textContent='إلغاء';$('vTm').className='';$('vTm').textContent='اطلب بمكالمة من الموقع';openOv('vOv');VoiceChars.load();askNum()}
 function askNum(){
  $('vG').innerHTML=`${AV}<h3>كلّم عمو لطفي</h3><p>اكتب رقم موبايلك عشان ندخّلك المكالمة. الرقم بيتبعت مع طلبك بس.</p><form><input id="vNum" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx" aria-label="رقم موبايلك"><button class="v-call">${PH}اتصل</button></form><p><small>المكالمة بتتسجل كتابة، والسجل بيوصل للمطعم مع طلبك. اللي بترد عليك مساعدة ذكاء اصطناعي.</small></p>`;
  $('vNum').value=info.phone||'';$('vNum').oninput=()=>$('vNum').classList.remove('bad');
