@@ -1,9 +1,9 @@
-// «اطلب بصوتك»: الزبون يتكلم، عمو لطفي يرد، والطلب ينزل في السلة ويتبعت على واتساب.
+// «اطلب بصوتك»: الزبون يتكلم، البنت اللي بتاخد الطلب ترد، والطلب ينزل في السلة ويتبعت على واتساب.
 // التعرف على الصوت من المتصفح نفسه (Web Speech API)، والردود تسجيلات جاهزة في assets/voice.
 // بيستخدم من index.html: cart, info, mode, addItem, save, sync, totals, renderCart, sendOrder, openOv, closeOv, DELIV
 (()=>{
 const P=VoiceParse(S,X,D),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const T={hello:'أهلا بيك عند عمو لطفي! قولي نفسك في إيه؟',okgen:'تمام يا باشا، كتبت طلبك. حاجة تانية؟',more:'حاجة تانية؟',ok:'تمام، كتبت',ok2:'من عينيا، كتبت',miss:'معلش، ما سمعتكش كويس. قول تاني؟',nomatch:'معلش، مش لاقي الصنف ده في المنيو. قولي اسمه تاني؟',which:'عندنا منه كذا نوع، تحب أنهي واحد؟',askitem:'تحب أنهي نوع؟ بص على الشاشة واختار.',sz_bread:'تحبه في عيش فينو، ولا بلدي، ولا فرنساوي؟',sz_smc:'تحبه صغير، ولا وسط، ولا كبير؟',sz_norm:'تحبه عادي، ولا مخصوص؟',sz_any:'تحبه إزاي؟ الاختيارات قدامك على الشاشة.',sz_scale:'تحب الوزن قد إيه؟ ربع، ولا نص، ولا كيلو؟',mode:'تحبه توصيل، ولا هتيجي تستلمه؟',addr:'تمام، قولي العنوان بالتفصيل.',name:'قولي، اسمك إيه؟',phone:'ورقم موبايلك كام؟',phonebad:'الرقم مش كامل. قوله تاني رقم رقم، أو اكتبه.',confirm:'راجع طلبك على الشاشة. أبعته؟',send:'تمام! هفتحلك الواتساب، دوس إرسال وطلبك يوصل المطعم.',edit:'ماشي، تحب تغير إيه؟',removed:'شلته من الطلب. حاجة تانية؟',empty:'لسه ما طلبتش حاجة. نفسك في إيه؟'};
+const T={hello:'أهلا بيك عند عمو لطفي! اتفضل، اطلب اللي نفسك فيه.',okgen:'تمام يا باشا، كتبت طلبك. حاجة تانية؟',more:'حاجة تانية؟',ok:'تمام يا باشا، كتبت',ok2:'من عينيا، كتبت',miss:'معلش، ما سمعتكش كويس. قول تاني؟',nomatch:'معلش، مش لاقية الصنف ده في المنيو. قولي اسمه تاني؟',go:'اتفضل يا باشا، قولي عايز إيه.',which:'عندنا منه كذا نوع، تحب أنهي واحد؟',askitem:'تحب أنهي نوع؟ بص على الشاشة واختار.',sz_bread:'تحبه في عيش فينو، ولا بلدي، ولا فرنساوي؟',sz_smc:'تحبه صغير، ولا وسط، ولا كبير؟',sz_norm:'تحبه عادي، ولا مخصوص؟',sz_any:'تحبه إزاي؟ الاختيارات قدامك على الشاشة.',sz_scale:'تحب الوزن قد إيه؟ ربع، ولا نص، ولا كيلو؟',mode:'تحبه توصيل، ولا هتيجي تستلمه؟',addr:'تمام، قولي العنوان بالتفصيل.',name:'قولي، اسمك إيه؟',phone:'ورقم موبايلك كام؟',phonebad:'الرقم مش كامل. قوله تاني رقم رقم، أو اكتبه.',total:'حسابك',day:'وفيه صنف بسعر اليوم، المطعم هيأكدلك سعره.',confirm:'راجع طلبك على الشاشة. أبعته؟',send:'تمام! هفتحلك الواتساب، دوس إرسال وطلبك يوصل المطعم.',edit:'ماشي، تحب تغير إيه؟',removed:'شلته من الطلب.',changed:'تمام، عدلته.',notin:'الصنف ده مش في طلبك.',canceled:'لغيت الطلب. لو حبيت تطلب تاني، أنا معاك.',empty:'لسه ما طلبتش حاجة. نفسك في إيه؟',off:'معلش، فيه حاجة من اللي طلبتها مش موجودة عندنا.',prices:'الأسعار قدامك على الشاشة.',offer:'تحب أضيفه لطلبك؟',menu:'عندنا كل ده، تحب تبدأ بإيه؟',hours:'فاتحين أربعة وعشرين ساعة.',where:'إحنا في خمستاشر مايو، مجاورة تلاتة، قدام مستشفى خمستاشر مايو.',fee:'التوصيل جوه خمستاشر مايو بس، وسعره'};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const css=document.createElement('style');css.textContent=`
 #vOv .sheet{display:flex;flex-direction:column;gap:12px;max-height:94svh;text-align:center}
@@ -26,24 +26,33 @@ document.head.append(css);
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>';
 document.body.insertAdjacentHTML('beforeend',`<button class="v-fab" id="vFab">${MIC}اطلب بصوتك</button>
 <div class="ov" id="vOv"><div class="bg" data-close></div><div class="sheet" role="dialog" aria-label="اطلب بصوتك">
-<div class="v-top"><img src="assets/img/logo-hero.webp" alt=""><div><b>عمو لطفي معاك</b><small>قول طلبك وأنا أكتبه</small></div><button class="xbtn" data-close aria-label="إغلاق"><svg class="ico"><use href="#i-x"/></svg></button></div>
+<div class="v-top"><img src="assets/img/logo-hero.webp" alt=""><div><b>اطلب بصوتك</b><small>قول طلبك وأنا أكتبه</small></div><button class="xbtn" data-close aria-label="إغلاق"><svg class="ico"><use href="#i-x"/></svg></button></div>
 <div class="v-say" id="vSay" aria-live="polite"></div><div class="v-you" id="vYou"></div>
 <button class="v-mic" id="vMic" aria-label="اتكلم">${MIC}</button><div class="v-hint" id="vHint"></div>
 <div class="v-ch" id="vCh"></div><ul class="v-ls" id="vLs" hidden></ul>
 <form class="v-f" id="vF"><input id="vT" autocomplete="off" aria-label="اكتب بدل ما تتكلم" placeholder="أو اكتب هنا"><button>ابعت</button></form></div></div>`);
 $('vOv').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{stop();closeOv('vOv')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
-let st='items',pend=[],notes=[],cur=null,run=0,rec=null,canMic=!!SR,misses=0,digits='',hist={},alt=0;
+let st='items',pend=[],notes=[],cur=null,run=0,rec=null,canMic=!!SR,misses=0,digits='',hist={},alt=0,lastQ=null,pre=null,offer=null,lastId='',fast=0;
+const NK='al_vn';try{notes=JSON.parse(localStorage.getItem(NK))||[]}catch(e){}
+const live=()=>{notes=notes.filter(n=>n.k==null?cart.length:cart.some(c=>c.id.startsWith(`${n.k}|${n.i}|`))||pend.some(x=>x.k===n.k&&x.i===n.i));try{localStorage.setItem(NK,JSON.stringify(notes))}catch(e){}return [...new Set(notes.map(n=>(n.name?n.name+': ':'')+n.t))]};
 // ===== الصوت =====
 const au=new Audio(),blobs={};let man={};
-const manReady=fetch('assets/voice/index.json?v=3').then(r=>r.json()).then(j=>{man=j}).catch(()=>{});
-const clip=id=>blobs[id]||(blobs[id]=fetch('assets/voice/'+id+'.mp3?v=3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[id];return null}));
+const SIL='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';let unl=0;
+const unlock=()=>{if(unl)return;unl=1;au.onended=au.onerror=au.onpause=null;au.src=SIL;const p=au.play();p&&p.catch(()=>{unl=0})};
+const manReady=fetch('assets/voice/index.json?v=4').then(r=>r.json()).then(j=>{man=j}).catch(()=>{});
+const clip=id=>blobs[id]||(blobs[id]=fetch('assets/voice/'+id+'.mp3?v=4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[id];return null}));
 const has=id=>man.c&&man.c.includes(id);
 function playOne(id){return new Promise(async ok=>{const u=has(id)&&await clip(id);if(!u)return ok();let d=0;const fin=()=>{if(!d){d=1;clearTimeout(t);ok()}};const t=setTimeout(fin,9000);au.onended=au.onerror=fin;au.onpause=()=>{if(!au.ended)fin()};au.src=u;au.play().catch(fin)})}
 async function say(ids,text,next=true){
+ if(pre){ids=[pre.id,...ids];text=pre.text+' '+text;pre=null}
  const my=++run;stopRec();$('vSay').textContent=text;ui('talk');draw();
- await manReady;for(const id of ids){if(my!==run)return;await playOne(id)}
+ await manReady;ids.forEach(id=>has(id)&&clip(id));for(const id of ids){if(my!==run)return;await playOne(id)}
  if(my!==run)return;ui('');if(next)listen()}
+// سؤال بنفتكره عشان نرجعله لو الزبون سأل عن حاجة في النص
+function q_(ids,text){lastQ={ids,text};return say(ids,text)}
+// «مية وخمسة وعشرين جنيه» من تسجيلات قليلة
+function money(n){n=Math.round(n);const o=[];if(n<1||n>2999)return [];const k=n/1000|0,h=(n%1000)/100|0,r=n%100;if(k)o.push((h||r?'k':'K')+k);if(h)o.push((r?'h':'H')+h);if(r)o.push('m'+r);return o}
 function ui(m){$('vMic').className='v-mic '+m;$('vHint').textContent=m==='on'?'سامعك… اتكلم':m==='talk'?'دوس على المايك لو عايز تقاطعني':canMic?'دوس على المايك واتكلم':'المايك مش شغال هنا. اكتب طلبك تحت، أو افتح الموقع من Safari أو Chrome'}
 // ===== المايك =====
 function stopRec(){if(rec){const r=rec;rec=null;r.onresult=r.onend=r.onerror=null;try{r.abort()}catch(e){}}}
@@ -65,52 +74,98 @@ function best(a){if(st!=='items'&&st!=='edit')return st==='phone'?a.find(x=>P.ph
  let b=a[0],bs=-1;a.forEach((x,i)=>{const s=P.parse(x).items.reduce((n,o)=>n+(o.ask==='item'?1:o.ask?2:3),0)-i*.5;if(s>bs){bs=s;b=x}});return b}
 // ===== المحادثة =====
 const PRE={sand:'سندوتش',fried:'سندوتش',amix:'ميكس',crepe:'كريب',cmix:'كريب'},full_=(k,n)=>PRE[k]&&!n.includes('كريب')?PRE[k]+' '+n:n;
-const label=x=>(x.q>1?x.q+' ':'')+full_(x.k,x.name)+(x.o&&x.o.l?' '+x.o.l:'');
+const KG=l=>l==='كيلو'?l:l+' كيلو';
+const label=x=>x.k==='scale'&&x.o.l?(x.q>1?x.q+' × ':'')+KG(x.o.l)+' '+x.name:(x.q>1?x.q+' ':'')+full_(x.k,x.name)+(x.o&&x.o.l?' '+x.o.l:'');
 const sizeId=o=>{const l=o.map(x=>x.l).join();return l.includes('بلدي')&&l.includes('فينو')?'sz_bread':l==='صغير,وسط,كبير'?'sz_smc':l==='عادي,مخصوص'?'sz_norm':l.includes('كيلو')?'sz_scale':'sz_any'};
 let added=[];
-function put(x){addItem(x.k,x.i,x.o,x.q);added.push(x)}
+function put(x){addItem(x.k,x.i,x.o,x.q);lastId=`${x.k}|${x.i}|${x.o.l}`;added.push(x)}
 function flow(){ // يخلّص الأصناف اللي ناقصها سؤال، وبعدين يسأل «حاجة تانية؟»
+ offer=null;
  while(pend.length){cur=pend[0];
   if(!cur.ask){put(cur);pend.shift();continue}
-  if(cur.ask==='size'){st='size';const id=sizeId(cur.opts);return say([key(cur),id].filter(Boolean),`${full_(cur.k,cur.name)}: ${T[id]}`)}
-  if(cur.ask==='cat'){st='cat';return say(['which'],T.which)}
-  if(cur.ask==='item'){st='item';return say(['askitem'],T.askitem)}}
- cur=null;st='items';
+  if(cur.ask==='size'){st='size';const id=sizeId(cur.opts);return q_([key(cur),id].filter(Boolean),`${full_(cur.k,cur.name)}: ${T[id]}`)}
+  if(cur.ask==='cat'){st='cat';return q_(['which'],T.which)}
+  if(cur.ask==='item'){st='item';return q_(['askitem'],T.askitem)}}
+ cur=null;st='items';live();
  const a=added;added=[];
- if(!a.length)return say(['more'],T.more);
+ if(!a.length)return fast&&cart.length?(fast=0,checkout()):q_(['more'],T.more);
  const ok=alt++%2?'ok2':'ok',ids=[];let full=a.length<=3;
- a.forEach(x=>{const n=key(x);if(!n||x.q>10||(x.q>1&&!has('q'+x.q)))full=false;else{if(x.q>1)ids.push('q'+x.q);ids.push(n)}});
- const day=a.some(x=>x.o.price==null)?' (بسعر اليوم، والمطعم هيأكدلك السعر)':'';
- say(full?[ok,...ids,'more']:['okgen'],`${T[ok]} ${a.map(label).join('، ')}${day}. ${T.more}`)}
+ a.forEach(x=>{const n=key(x),z=x.o.l&&(man.z||{})[x.o.l];if(!n||x.o.l&&!z||x.q>10||(x.q>1&&!has('q'+x.q)))full=false;else{if(x.q>1)ids.push('q'+x.q);if(x.k==='scale'&&z)ids.push(z,n);else{ids.push(n);if(z)ids.push(z)}}});
+ const day=a.some(x=>x.o.price==null)?' (بسعر اليوم، والمطعم هيأكدلك السعر)':'',tx=`${T[ok]} ${a.map(label).join('، ')}${day}.`;
+ if(fast){fast=0;if(full)pre={id:ok,text:tx},checkout(ids);else pre={id:'ok',text:tx},checkout();return}
+ q_(full?[ok,...ids,'more']:['okgen'],tx+' '+T.more)}
 function key(x){return man.i&&man.i[x.k+'|'+x.name]||''}
-function checkout(){
- if(!cart.length){st='items';return say(['empty'],T.empty)}
- if(!hist.mode){st='mode';return say(['mode'],`${T.mode} (التوصيل ${DELIV} ج، جوه 15 مايو بس)`)}
- if(mode==='delivery'&&!info.addr){st='addr';return say(['addr'],T.addr+' المجاورة، والعمارة، والدور.')}
- if(!info.name){st='name';return say(['name'],T.name)}
- if(!P.phone(info.phone||'').ok){st='phone';return say(['phone'],T.phone)}
- st='confirm';say(['confirm'],T.confirm)}
+function checkout(lead=[]){
+ if(!Array.isArray(lead))lead=[];const Q=(ids,t)=>q_([...lead,...ids],t);
+ if(!cart.length){st='items';return Q(['empty'],T.empty)}
+ if(!hist.mode){st='mode';return Q(['mode'],`${T.mode} (التوصيل ${DELIV} ج، جوه 15 مايو بس)`)}
+ if(mode==='delivery'&&!info.addr){st='addr';return Q(['addr'],T.addr+' المجاورة، والعمارة، والدور.')}
+ if(!info.name){st='name';return Q(['name'],T.name)}
+ if(!P.phone(info.phone||'').ok){st='phone';return Q(['phone'],T.phone)}
+ st='confirm';const b=bill();Q([...b.ids,'confirm'],b.text+' '+T.confirm)}
+// إجمالي الطلب كلام وتسجيلات
+function bill(){const {t,day}=totals(),n=t+(hist.mode&&mode==='delivery'?DELIV:0),m=money(n);
+ return {ids:n&&m.length&&m.every(has)?['total',...m,...(day?['day']:[])]:day?['day']:[],text:n?`${T.total} ${n} جنيه.${day?' '+T.day:''}`:T.day}}
 function keep(){info.mode=mode;try{localStorage.setItem('al_info',JSON.stringify(info))}catch(e){}}
 function setMode(m){mode=m;hist.mode=1;keep();checkout()}
 function send(){
  if(st==='sent')return;st='sent';
  say(['send'],T.send,false).then(()=>{if(st!=='sent')return;
-  keep();renderCart();$('fNote').value=['اتطلب بالمايك',...new Set(notes)].join(' - ');
-  st='items';hist={};notes=[];closeOv('vOv');sendOrder()})}
-function order(t){const r=P.parse(t);notes.push(...r.notes);
- if(P.remove(t)&&r.items.length){const n=cart.length;
-  r.items.forEach(x=>{const j=cart.findIndex(c=>x.k?c.id.startsWith(`${x.k}|${x.i}|`):(x.ch||[]).some(h=>c.id.startsWith(`${h.k}|${h.i}|`)));if(j>=0)cart.splice(j,1)});
-  if(cart.length<n){save();sync();st='items';say(['removed'],T.removed);return true}}
- if(r.items.length){pend.push(...r.items);flow();return true}
- return r.notes.length?(st='items',say(['okgen'],T.okgen),true):false}
+  keep();renderCart();$('fNote').value=['اتطلب بالمايك',...live()].join(' - ');
+  st='items';hist={};notes=[];live();closeOv('vOv');sendOrder()})}
+const at=x=>cart.findIndex(c=>x.k?c.id.startsWith(`${x.k}|${x.i}|`):(x.ch||[]).some(h=>c.id.startsWith(`${h.k}|${h.i}|`)));
+const saved=()=>{save();sync();live()};
+function order(t){
+ const ch=P.change(t);
+ if(ch){
+  const j=ch.it?at(ch.it):ch.op==='swap'?at(ch.a):Math.max(cart.findIndex(c=>c.id===lastId),cart.length?0:-1);
+  if(ch.op!=='swap'&&j>=0){const c=cart[j];c.qty=ch.op==='set'?ch.n:c.qty+ch.n;lastId=c.id;saved();st='items';q_(['changed','more'],`${T.changed} ${c.qty} × ${c.name}. ${T.more}`);return true}
+  if(ch.op==='swap'&&(j>=0||ch.b.length)){if(j>=0){if(!ch.b.some(x=>x.q>1)&&ch.b[0])ch.b[0].q=cart[j].qty;cart.splice(j,1);saved()}
+   if(ch.b.length){pend.push(...ch.b);flow()}else{st='items';q_(['removed','more'],T.removed+' '+T.more)}return true}}
+ const r=P.parse(t);
+ if(P.remove(t)&&r.items.length){let n=0;
+  r.items.forEach(x=>{const j=at(x);if(j<0)return;n++;if((x.q>1||/ (واحد|واحده|1) /.test(' '+P.norm(t)+' '))&&cart[j].qty>x.q)cart[j].qty-=x.q;else cart.splice(j,1)});
+  saved();st='items';q_([n?'removed':'notin','more'],`${n?T.removed:T.notin} ${T.more}`);return true}
+ notes.push(...r.notes.map(n=>n.name||!lastId||!cart.length?n:{...n,k:lastId.split('|')[0],i:+lastId.split('|')[1],name:(cart.find(c=>c.id===lastId)||{}).name||''}));
+ if(r.off.length)pre={id:'off',text:`معلش، مش عندنا ${r.off.join(' ولا ')}.`};
+ if(r.items.length){fast=/ (بس كده|وبس|خلاص كده|وخلاص|بس خلاص) /.test(' '+P.norm(t)+' ');pend.push(...r.items);flow();return true}
+ if(r.notes.length){live();st='items';q_(['okgen'],`تمام يا باشا، كتبت: ${r.notes.map(n=>n.t).join('، ')}. ${T.more}`);return true}
+ if(r.off.length){st='items';q_(['more'],T.more);return true}
+ return false}
+// أسئلة الزبون: نجاوب وبعدين نرجع للسؤال اللي كنا فيه
+function answer(t){
+ const k=P.ask(t);if(!k)return false;
+ const back=(ids,text)=>{const b=lastQ&&st!=='items'?lastQ:{ids:['more'],text:T.more};say([...ids,...b.ids],text+' '+b.text);return true};
+ if(k==='cancel'){if(!cart.length&&!pend.length)return false;cart.length=0;pend=[];added=[];saved();st='items';hist={};q_(['canceled'],T.canceled);return true}
+ if(k==='fee')return back(['fee',...money(DELIV)],`${T.fee} ${DELIV} جنيه.`);
+ if(k==='where')return back(['where'],T.where);
+ if(k==='hours')return back(['hours'],T.hours);
+ if(k==='total'||k==='list'){if(!cart.length)return back([],T.empty.split('.')[0]+'.');const b=bill();return back(b.ids,b.text)}
+ if(k==='menu'){st='menu';q_(['menu'],T.menu);return true}
+ const x=P.parse(t.replace(/بكام|سعر\S*|كام/g,' ')).items[0];
+ if(st==='size'&&(!x||x.k===cur.k&&x.i===cur.i))return back(['prices'],cur.opts.map(o=>`${o.l} ${o.price} ج`).join('، ')+'.');
+ if(!x)return false;
+ offer=x;st='offer';
+ const l=x.ask==='size'?x.opts.map(o=>`${o.l} ${o.price} ج`):x.ask==='cat'?x.ch.map(c=>c.name+' '+from(c.k,c.i)):x.ask==='item'?P.list(x.cat).map(c=>c.name+' '+from(c.k,c.i)):0;
+ if(l)q_(['prices','offer'],`${x.name?full_(x.k,x.name)+': ':''}${l.join('، ')}. ${T.offer}`);
+ else{const m=x.o.price==null?['day']:money(x.o.price);q_([key(x),(man.z||{})[x.o.l],...m,'offer'].filter(Boolean),`${full_(x.k,x.name)}${x.o.l?' '+x.o.l:''} ${x.o.price==null?'بسعر اليوم':'بـ '+x.o.price+' جنيه'}. ${T.offer}`)}
+ return true}
+const from=(k,i)=>{const o=P.ITEMS.find(a=>a.k===k&&a.i===i).opts;return o[0].price==null?'بسعر اليوم':(o.length>1?'من ':'')+Math.min(...o.map(x=>x.price))+' ج'};
 function hear(t){
  t=String(t).trim();if(!t)return;$('vYou').textContent='«'+t+'»';
+ if(!['addr','name','phone'].includes(st)&&answer(t))return;
+ if(st==='offer'){const o=offer;offer=null;st='items';const z=o.ask==='size'&&P.size(t,o.opts);
+  if(z){pend.push({...o,ask:0,o:z});return flow()}
+  if(!P.parse(t).items.length){if(P.yes(t)&&!P.no(t)||/ (ضيف\S*|عايز\S*|هات\S*) /.test(' '+P.norm(t)+' ')){pend.push(o);return flow()}if(P.no(t))return q_(['more'],T.more)}}
  if(st==='size'){const o=P.size(t,cur.opts);if(o){pend[0]={...cur,ask:0,o};return flow()}
   const r=P.parse(t);if(P.remove(t)||P.no(t)&&!r.items.length){pend.shift();return flow()}
-  const id=sizeId(cur.opts);return say([id],T[id])}
+  if(P.change(t)?.op==='swap'&&P.change(t).b.length){pend.splice(0,1,...P.change(t).b);return flow()}
+  const h=P.change(t);if(h&&!h.it&&h.op!=='swap'){cur.q=h.op==='set'?h.n:cur.q+h.n;const id=sizeId(cur.opts);return q_([has('q'+cur.q)&&'q'+cur.q,key(cur),id].filter(Boolean),`${cur.q} ${full_(cur.k,cur.name)}: ${T[id]}`)}
+  if(r.items.length){pend.push(...r.items);notes.push(...r.notes);return flow()}
+  const id=sizeId(cur.opts);return q_([id],T[id])}
  if(st==='cat'){const x=P.choose(t,cur.ch,cur.ws);if(x){x.q=cur.q;pend[0]=x;return flow()}
   if(P.remove(t)||P.no(t)){pend.shift();return flow()}return say(['which'],T.which)}
- if(st==='item'){const r=P.parse(cur.cat+' '+t).items.filter(x=>x.ask!=='item');if(r.length){if(r[0].q===1)r[0].q=cur.q;pend.splice(0,1,...r);return flow()}
+ if(st==='item'){const r=P.parse(cur.cat+' '+(cur.ws||[]).join(' ')+' '+t).items.filter(x=>x.ask!=='item');if(r.length){if(r[0].q===1)r[0].q=cur.q;pend.splice(0,1,...r);return flow()}
   if(P.remove(t)||P.no(t)){pend.shift();return flow()}return say(['askitem'],T.askitem)}
  if(st==='mode'){const m=P.mode(t);return m?setMode(m):say(['mode'],T.mode)}
  if(st==='addr'){if(t.length<4)return say(['addr'],T.addr);info.addr=t;keep();return checkout()}
@@ -127,28 +182,41 @@ function hear(t){
   st='edit';return say(['edit'],T.edit)}
  if(order(t))return;
  if(P.done(t))return checkout();
- if(P.yes(t))return say(['askitem'],'اتفضل، قولي عايز إيه.');
+ if(P.yes(t)||P.blank(t))return q_(['go'],T.go);
  say(['nomatch'],T.nomatch)}
 // ===== الشاشة =====
 function draw(){
  const c=[],b=(t,f,go)=>c.push({t,f,go});
  if(st==='size')cur.opts.forEach(o=>b(`${esc(o.l)}<b>${o.price} ج</b>`,()=>{pend[0]={...cur,ask:0,o};flow()}));
  else if(st==='cat')cur.ch.forEach(x=>b(`${esc(x.name)} <small>(${esc(S[x.k].t)})</small>`,()=>{pend[0]=P.pickItem(x.k,x.i,(cur.ws||[]).join(' '),cur.q);flow()}));
- else if(st==='item')P.list(cur.cat).forEach(x=>b(esc(x.name),()=>{pend[0]=P.pickItem(x.k,x.i,'',cur.q);flow()}));
+ else if(st==='item')P.list(cur.cat).forEach(x=>b(esc(x.name),()=>{pend[0]=P.pickItem(x.k,x.i,(cur.ws||[]).join(' '),cur.q);flow()}));
+ else if(st==='menu')[['سندوتشات','سندوتش'],['كريب','كريب'],['حواوشي','حواوشي'],['وجبات','وجبه'],['مكرونة','مكرونه'],['أرز','ارز'],['بطاطس','باكت'],['ورق','ورقه'],['بالكيلو','ميزان'],['سلطات','سلطه']].forEach(([n,c])=>b(n,()=>{pend=[{q:1,ask:'item',cat:c}];flow()}));
+ else if(st==='offer'){(offer.ask==='size'?offer.opts:[]).forEach(o=>b(`${esc(o.l)}<b>${o.price} ج</b>`,()=>{pend.push({...offer,ask:0,o});flow()}));if(offer.ask!=='size')b('أيوه، ضيفه',()=>{pend.push(offer);flow()},1);b('لا',()=>{offer=null;st='items';q_(['more'],T.more)})}
  else if(st==='mode'){b(`توصيل<b>${DELIV} ج</b>`,()=>setMode('delivery'));b('هستلم من المطعم',()=>setMode('pickup'))}
  else if(st==='confirm'){b('أيوه، ابعت على واتساب',send,1);b('أعدّل',()=>{st='edit';say(['edit'],T.edit)})}
- else if(st==='edit'){b('أزوّد صنف',()=>{st='items';say(['askitem'],'اتفضل، قولي عايز تزود إيه.')});[['العنوان','addr'],['الاسم','name'],['الرقم','phone']].forEach(([t,f])=>{if(f!=='addr'||mode==='delivery')b(t,()=>{info[f]='';checkout()})});b('خلاص، كمّل',checkout,1)}
+ else if(st==='edit'){b('أزوّد صنف',()=>{st='items';q_(['go'],T.go)});[['العنوان','addr'],['الاسم','name'],['الرقم','phone']].forEach(([t,f])=>{if(f!=='addr'||mode==='delivery')b(t,()=>{info[f]='';checkout()})});b('خلاص، كمّل',checkout,1)}
  else if(st==='items'&&cart.length)b('خلاص، كمّل الطلب',checkout,1);
  $('vCh').innerHTML=c.map((x,i)=>`<button type="button" data-n="${i}" class="${x.go?'go':''}">${x.t}</button>`).join('');
  $('vCh').onclick=e=>{const x=e.target.closest('[data-n]');if(x)c[+x.dataset.n].f()};
  const {t,day}=totals(),dl=hist.mode&&mode==='delivery'?DELIV:0;$('vLs').hidden=!cart.length;
- $('vLs').innerHTML=(st==='confirm'?`<li><span>${esc(info.name)} • <span dir="ltr">${esc(info.phone)}</span>${mode==='delivery'?'<br>'+esc(info.addr):'<br>استلام من المطعم'}${notes.length?'<br>'+esc([...new Set(notes)].join('، ')):''}</span></li>`:'')+cart.map((x,j)=>`<li><button type="button" data-j="${j}" aria-label="شيل ${esc(x.name)}">✕</button><span>${x.qty} × ${esc(full_(x.id.split('|')[0],x.name))}${x.opt?` (${esc(x.opt)})`:''}</span><b>${x.price!=null?x.price*x.qty+' ج':'بسعر اليوم'}</b></li>`).join('')+(dl?`<li><span>التوصيل</span><b>${dl} ج</b></li>`:'')+`<li><span>الإجمالي</span><b>${t+dl} ج${day?' + بسعر اليوم':''}</b></li>`;
- $('vLs').onclick=e=>{const x=e.target.closest('[data-j]');if(!x)return;cart.splice(+x.dataset.j,1);save();sync();if(!cart.length&&['mode','addr','name','phone','confirm'].includes(st))checkout();else draw()};
+ $('vLs').innerHTML=(st==='confirm'?`<li><span>${esc(info.name)} • <span dir="ltr">${esc(info.phone)}</span>${mode==='delivery'?'<br>'+esc(info.addr):'<br>استلام من المطعم'}${live().length?'<br>'+esc(live().join('، ')):''}</span></li>`:'')+cart.map((x,j)=>`<li><button type="button" data-j="${j}" aria-label="شيل ${esc(x.name)}">✕</button><span>${x.qty} × ${esc(full_(x.id.split('|')[0],x.name))}${x.opt?` (${esc(x.opt)})`:''}</span><b>${x.price!=null?x.price*x.qty+' ج':'بسعر اليوم'}</b></li>`).join('')+(dl?`<li><span>التوصيل</span><b>${dl} ج</b></li>`:'')+`<li><span>الإجمالي</span><b>${t+dl} ج${day?' + بسعر اليوم':''}</b></li>`;
+ $('vLs').onclick=e=>{const x=e.target.closest('[data-j]');if(!x)return;cart.splice(+x.dataset.j,1);saved();if(!cart.length&&['mode','addr','name','phone','confirm'].includes(st))checkout();else if(st==='confirm')checkout();else draw()};
  $('vT').placeholder=st==='phone'?'اكتب رقمك 01…':st==='name'?'اكتب اسمك':st==='addr'?'اكتب العنوان':'أو اكتب هنا';$('vT').inputMode=st==='phone'?'tel':'text'}
-$('vMic').onclick=()=>{if(rec){stop();return}run++;au.pause();misses=0;listen()};
+$('vMic').onclick=()=>{unlock();if(rec){stop();return}run++;au.pause();misses=0;listen()};
 $('vF').onsubmit=e=>{e.preventDefault();const t=$('vT').value;$('vT').value='';stopRec();misses=0;hear(t)};
-function open_(){st='items';pend=[];added=[];cur=null;hist={};misses=0;digits='';$('vYou').textContent='';openOv('vOv');
+function open_(){unlock();st='items';pre=offer=lastQ=null;fast=0;pend=[];added=[];cur=null;hist={};misses=0;digits='';$('vYou').textContent='';openOv('vOv');
  Object.keys(T).forEach(id=>manReady.then(()=>has(id)&&clip(id)));say(['hello'],T.hello)}
 $('vFab').onclick=open_;window.voiceOrder=open_;
-window._voice={hear:t=>hear(t),state:()=>st};
+// الملاحظات تفضل ظاهرة حتى لو الزبون كمّل من السلة العادية
+const rc=renderCart;renderCart=function(){rc();const f=$('fNote'),l=live();if(f&&!f.value&&l.length)f.value=l.join(' - ')};
+// كل الجمل اللي ممكن تتقال، عشان التسجيل مايبقاش ناقص حاجة
+const U=['','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة','حداشر','اتناشر','تلتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر'],TN=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'],HN=['','مية','ميتين','تلتمية','ربعمية','خمسمية','ستمية','سبعمية','تمنمية','تسعمية'],KN=['','ألف','ألفين'],n99=n=>n<20?U[n]:(n%10?U[n%10]+' و':'')+TN[n/10|0];
+function lines(){const c={...T},i={},z={};
+ for(let q=2;q<=10;q++)c['q'+q]=U[q];
+ for(let n=1;n<100;n++)c['m'+n]=(n===1?'جنيه واحد':n===2?'اتنين جنيه':n99(n)+' جنيه');
+ for(let h=1;h<10;h++){c['h'+h]=HN[h]+' و';c['H'+h]=(h===2?'ميتين':HN[h])+' جنيه'}
+ for(let k=1;k<3;k++){c['k'+k]=KN[k]+' و';c['K'+k]=KN[k]+' جنيه'}
+ let n=0;P.ITEMS.forEach(x=>{const id=`i_${x.k}_${x.i}`;c[id]=full_(x.k,x.name).replace(/ \+ /g,' و');i[x.k+'|'+x.name]=id;x.opts.forEach(o=>{if(o.l&&!z[o.l]){z[o.l]='z'+n;c['z'+n++]=x.k==='scale'?KG(o.l):o.l}})});
+ return {c,i,z}}
+window._voice={hear:t=>hear(t),state:()=>st,lines,notes:()=>live()};
 })();
