@@ -36,13 +36,13 @@ body:has(#vLive:not([hidden])):has(#vOv.on) .toast{display:none}
 .v-end{background:var(--red)!important;color:#fff;width:auto!important;padding:0 16px;border-radius:22px!important;font-weight:900;font-size:.95rem}
 @media(prefers-reduced-motion:reduce){.v-av.ring,.v-sms,.v-rec::before{animation:none}}
 .v-fab{position:fixed;z-index:65;inset-inline-end:14px;bottom:calc(88px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;height:54px;padding:0 18px;border-radius:27px;background:var(--gold);color:#1a1205;font-weight:900;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}.v-fab svg{width:24px;height:24px}`;
-document.head.append(css);
+css.textContent+=VoiceChars.css;document.head.append(css);
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>';
 document.body.insertAdjacentHTML('beforeend',`<button class="v-fab" id="vFab"><svg class="ico"><use href="#i-phone"/></svg>كلّم عمو لطفي</button>
 <div class="ov" id="vOv"><div class="bg" data-close></div><div class="sheet" role="dialog" aria-label="اطلب بصوتك">
 <div class="v-top"><img src="assets/img/logo-hero.webp" alt=""><div><b>مطعم عمو لطفي</b><small id="vTm">اطلب بمكالمة من الموقع</small></div><button class="xbtn v-end" data-close id="vEnd">إلغاء</button></div>
 <div class="v-g" id="vG"></div><div class="v-live" id="vLive" hidden><div class="v-say" id="vSay" aria-live="polite"></div><div class="v-you" id="vYou"></div>
-<button class="v-mic" id="vMic" aria-label="اتكلم">${MIC}</button><div class="v-hint" id="vHint"></div>
+<button class="v-mic" id="vMic" aria-label="اتكلم"><span class="v-bdg">${MIC}</span></button><div class="v-hint" id="vHint"></div>
 <div class="v-ch" id="vCh"></div><ul class="v-ls" id="vLs" hidden></ul>
 <form class="v-f" id="vF"><input id="vT" autocomplete="off" aria-label="اكتب بدل ما تتكلم" placeholder="أو اكتب هنا"><button>ابعت</button></form></div></div></div>`);
 $('vOv').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{stop();closeOv('vOv')}));
@@ -67,6 +67,11 @@ async function say(ids,text,next=true){
 function q_(ids,text){lastQ={ids,text};return say(ids,text)}
 // «مية وخمسة وعشرين جنيه» من تسجيلات قليلة
 function money(n){n=Math.round(n);const o=[];if(n<1||n>2999)return [];const k=n/1000|0,h=(n%1000)/100|0,r=n%100;if(k)o.push((h||r?'k':'K')+k);if(h)o.push((r?'h':'H')+h);if(r)o.push('m'+r);return o}
+// الشخصية اللي مكان المايك بتتغير حسب الصنف اللي بيتكلم عليه الزبون
+let chr='';
+function setChar(x){const it=x&&!x.id&&P.ITEMS.find(a=>a.k===x.k&&a.i===x.i),id=it?VoiceChars.of(it.k,it.name,x.l||x.o&&x.o.l||''):x&&x.id||'chef';if(id===chr)return;chr=id;const o=$('vMic').querySelector('svg.c');if(o)o.remove();$('vMic').insertAdjacentHTML('afterbegin',VoiceChars.svg(id))}
+const first=x=>{if(!x)return null;if(x.ask!=='cat'&&x.ask!=='item')return x;if(x.ch&&x.ch.every(c=>c.k===x.ch[0].k))return x.ch[0];const id=VoiceChars.word([x.cat||'',...(x.ws||[])].join(' '));return id?{id}:x.ch?x.ch[0]:P.list(x.cat)[0]};
+function who(){if(cur&&['size','cat','item'].includes(st))return first(cur);if(st==='offer')return first(offer);if(st==='find')return {id:VoiceChars.word(fq)||VoiceChars.of(found[0].k,found[0].name)};const l=lastId.split('|');return l[1]?{k:l[0],i:+l[1],l:l[2]}:null}
 function ui(m){$('vMic').className='v-mic '+m;$('vHint').textContent=m==='on'?'سامعك… اتكلم':m==='talk'?'دوس على المايك لو عايز تقاطعني':canMic?'دوس على المايك واتكلم':'المايك مش شغال هنا. اكتب طلبك تحت، أو افتح الموقع من Safari أو Chrome'}
 // ===== المايك =====
 function stopRec(){if(rec){const r=rec;rec=null;r.onresult=r.onend=r.onerror=null;try{r.abort()}catch(e){}}}
@@ -76,7 +81,7 @@ function listen(){
  stopRec();const r=rec=new SR();let alts=[],fin=false,err='';
  r.lang='ar-EG';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
  r.onresult=e=>{let t='';alts=[];for(const x of e.results){t+=x[0].transcript+' ';fin=x.isFinal}
-  if(e.results.length===1)for(const a of e.results[0])alts.push(a.transcript);else alts=[t.trim()];$('vYou').textContent='«'+t.trim()+'»'};
+  if(e.results.length===1)for(const a of e.results[0])alts.push(a.transcript);else alts=[t.trim()];$('vYou').textContent='«'+t.trim()+'»';if(['items','offer','menu','find'].includes(st)){const x=first(P.parse(t).items.at(-1));if(x)setChar(x)}};
  r.onerror=e=>{err=e.error};
  r.onend=()=>{if(rec!==r)return;rec=null;ui('');
   if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='language-not-supported'){canMic=false;ui('');$('vHint').textContent=err==='not-allowed'?'المايك مقفول. اسمح بيه من إعدادات المتصفح، أو اكتب طلبك تحت':$('vHint').textContent;return}
@@ -95,6 +100,7 @@ let added=[];
 function put(x){addItem(x.k,x.i,x.o,x.q);lastId=`${x.k}|${x.i}|${x.o.l}`;added.push(x)}
 function flow(){ // يخلّص الأصناف اللي ناقصها سؤال، وبعدين يسأل «حاجة تانية؟»
  offer=null;
+ pend.sort((a,b)=>!!a.ask-!!b.ask);
  while(pend.length){cur=pend[0];
   if(!cur.ask){put(cur);pend.shift();continue}
   if(cur.ask==='size'){st='size';const id=sizeId(cur.opts);return q_([key(cur),id].filter(Boolean),`${full_(cur.k,cur.name)}: ${T[id]}`)}
@@ -163,7 +169,7 @@ function seek(t){const n=' '+P.norm(t)+' ';if(!SEEK.test(n))return false;
 function answer(t){
  const back=(ids,text)=>{const b=lastQ&&st!=='items'&&st!=='find'?lastQ:cart.length?{ids:['more'],text:T.more}:{ids:['go'],text:T.go};say([...ids,...b.ids],text+' '+b.text);return true};
  const w=talk(t);if(w)return back([w],T[w]);
- if(['items','offer','menu','find'].includes(st)&&seek(t))return true;
+ if(['items','offer','menu','find','cat','item'].includes(st)){const c=st;if(seek(t)){if(c==='cat'||c==='item'){pend=[];cur=null}return true}}
  const k=P.ask(t);if(!k)return false;
  if(k==='cancel'){if(!cart.length&&!pend.length)return false;cart.length=0;pend=[];added=[];saved();st='items';hist={};q_(['canceled'],T.canceled);return true}
  if(k==='fee')return back(['fee',...money(DELIV)],`${T.fee} ${DELIV} جنيه.`);
@@ -193,7 +199,7 @@ function hear(t){
   if(r.items.length){pend.push(...r.items);notes.push(...r.notes);return flow()}
   const id=sizeId(cur.opts);return q_([id],T[id])}
  if(st==='cat'){const x=P.choose(t,cur.ch,cur.ws);if(x){x.q=cur.q;pend[0]=x;return flow()}
-  if(P.remove(t)||P.no(t)){pend.shift();return flow()}return say(['which'],T.which)}
+  if(P.remove(t)||P.no(t)){pend.shift();return flow()}const r=P.parse(t).items.filter(x=>x.ask!=='cat');if(r.length){pend.push(...r);return flow()}return say(['which'],T.which)}
  if(st==='item'){const r=P.parse(cur.cat+' '+(cur.ws||[]).join(' ')+' '+t).items.filter(x=>x.ask!=='item');if(r.length){if(r[0].q===1)r[0].q=cur.q;pend.splice(0,1,...r);return flow()}
   if(P.remove(t)||P.no(t)){pend.shift();return flow()}return say(['askitem'],T.askitem)}
  if(st==='mode'){const m=P.mode(t);return m?setMode(m):say(['mode'],T.mode)}
@@ -215,6 +221,7 @@ function hear(t){
  say(['nomatch'],T.nomatch)}
 // ===== الشاشة =====
 function draw(){
+ setChar(who());
  const c=[],b=(t,f,go)=>c.push({t,f,go});
  if(st==='size')cur.opts.forEach(o=>b(`${esc(o.l)}<b>${o.price} ج</b>`,()=>{pend[0]={...cur,ask:0,o};flow()}));
  else if(st==='cat')cur.ch.forEach(x=>b(`${esc(x.name)} <small>(${esc(S[x.k].t)})</small>`,()=>{pend[0]=P.pickItem(x.k,x.i,(cur.ws||[]).join(' '),cur.q);flow()}));
@@ -262,7 +269,7 @@ function dial(){
  manReady.then(()=>['rec','hello'].forEach(id=>has(id)&&clip(id)));
  setTimeout(()=>{if(g===gate)call()},3000)}
 function call(){
- st='items';pre=offer=lastQ=null;fast=0;pend=[];added=[];cur=null;hist={};misses=0;digits='';$('vYou').textContent='';
+ st='items';lastId='';pre=offer=lastQ=null;fast=0;pend=[];added=[];cur=null;hist={};misses=0;digits='';$('vYou').textContent='';
  $('vG').hidden=true;$('vG').innerHTML='';$('vLive').hidden=false;log=[];t0=Date.now();
  const f=()=>{$('vTm').textContent=mmss()+' • بتتسجل كتابة'};$('vTm').className='v-rec';f();clearInterval(tick);tick=setInterval(f,1000);
  Object.keys(T).forEach(id=>manReady.then(()=>has(id)&&clip(id)));say(['rec','hello'],T.rec+' '+T.hello)}
