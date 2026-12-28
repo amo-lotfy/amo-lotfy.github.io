@@ -3,7 +3,7 @@
 // بيستخدم من index.html: cart, info, mode, addItem, save, sync, totals, renderCart, sendOrder, openOv, closeOv, DELIV
 (()=>{
 const P=VoiceParse(S,X,D),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const T={hello:'أهلا بيك عند عمو لطفي! اتفضل، اطلب اللي نفسك فيه.',okgen:'تمام يا باشا، كتبت طلبك. حاجة تانية؟',more:'حاجة تانية؟',ok:'تمام يا باشا، كتبت',ok2:'من عينيا، كتبت',miss:'معلش، ما سمعتكش كويس. قول تاني؟',nomatch:'معلش، مش لاقية الصنف ده في المنيو. قولي اسمه تاني؟',go:'اتفضل يا باشا، قولي عايز إيه.',which:'عندنا منه كذا نوع، تحب أنهي واحد؟',askitem:'تحب أنهي نوع؟ بص على الشاشة واختار.',sz_bread:'تحبه في عيش فينو، ولا بلدي، ولا فرنساوي؟',sz_smc:'تحبه صغير، ولا وسط، ولا كبير؟',sz_norm:'تحبه عادي، ولا مخصوص؟',sz_any:'تحبه إزاي؟ الاختيارات قدامك على الشاشة.',sz_scale:'تحب الوزن قد إيه؟ ربع، ولا نص، ولا كيلو؟',mode:'تحبه توصيل، ولا هتيجي تستلمه؟',addr:'تمام، قولي العنوان بالتفصيل.',name:'قولي، اسمك إيه؟',phone:'ورقم موبايلك كام؟',phonebad:'الرقم مش كامل. قوله تاني رقم رقم، أو اكتبه.',total:'حسابك',day:'وفيه صنف بسعر اليوم، المطعم هيأكدلك سعره.',confirm:'راجع طلبك على الشاشة. أبعته؟',send:'تمام! هفتحلك الواتساب، دوس إرسال وطلبك يوصل المطعم.',edit:'ماشي، تحب تغير إيه؟',removed:'شلته من الطلب.',changed:'تمام، عدلته.',notin:'الصنف ده مش في طلبك.',canceled:'لغيت الطلب. لو حبيت تطلب تاني، أنا معاك.',empty:'لسه ما طلبتش حاجة. نفسك في إيه؟',off:'معلش، فيه حاجة من اللي طلبتها مش موجودة عندنا.',prices:'الأسعار قدامك على الشاشة.',offer:'تحب أضيفه لطلبك؟',menu:'عندنا كل ده، تحب تبدأ بإيه؟',hours:'فاتحين أربعة وعشرين ساعة.',where:'إحنا في خمستاشر مايو، مجاورة تلاتة، قدام مستشفى خمستاشر مايو.',fee:'التوصيل جوه خمستاشر مايو بس، وسعره'};
+const T={hello:'أهلا بيك عند عمو لطفي! اتفضل، اطلب اللي نفسك فيه.',okgen:'تمام يا باشا، كتبت طلبك. حاجة تانية؟',more:'حاجة تانية؟',ok:'تمام يا باشا، كتبت',ok2:'من عينيا، كتبت',miss:'معلش، ما سمعتكش كويس. قول تاني؟',nomatch:'معلش، مش لاقية الصنف ده في المنيو. قولي اسمه تاني؟',go:'اتفضل يا باشا، قولي عايز إيه.',which:'عندنا منه كذا نوع، تحب أنهي واحد؟',askitem:'تحب أنهي نوع؟ بص على الشاشة واختار.',sz_bread:'تحب العيش إيه؟ فينو، ولا بلدي، ولا فرنساوي؟',sz_smc:'تحبه صغير، ولا وسط، ولا كبير؟',sz_norm:'تحبه عادي، ولا مخصوص؟',sz_any:'تحبه إزاي؟ الاختيارات قدامك على الشاشة.',sz_scale:'تحب الوزن قد إيه؟ ربع، ولا نص، ولا كيلو؟',mode:'تحبه توصيل، ولا هتيجي تستلمه؟',addr:'تمام، قولي العنوان بالتفصيل.',name:'قولي، اسمك إيه؟',phone:'ورقم موبايلك كام؟',phonebad:'الرقم مش كامل. قوله تاني رقم رقم، أو اكتبه.',total:'حسابك',day:'وفيه صنف بسعر اليوم، المطعم هيأكدلك سعره.',confirm:'راجع طلبك على الشاشة. أبعته؟',send:'تمام! هفتحلك الواتساب، دوس إرسال وطلبك يوصل المطعم.',edit:'ماشي، تحب تغير إيه؟',removed:'شلته من الطلب.',changed:'تمام، عدلته.',notin:'الصنف ده مش في طلبك.',canceled:'لغيت الطلب. لو حبيت تطلب تاني، أنا معاك.',empty:'لسه ما طلبتش حاجة. نفسك في إيه؟',off:'معلش، فيه حاجة من اللي طلبتها مش موجودة عندنا.',prices:'الأسعار قدامك على الشاشة.',offer:'تحب أضيفه لطلبك؟',menu:'عندنا كل ده، تحب تبدأ بإيه؟',hours:'فاتحين أربعة وعشرين ساعة.',where:'إحنا في خمستاشر مايو، مجاورة تلاتة، قدام مستشفى خمستاشر مايو.',fee:'التوصيل جوه خمستاشر مايو بس، وسعره',ai:'أنا ذكاء اصطناعي من صنع بلال فتحي، وشغلتي آخد طلبك من عمو لطفي.',owner:'ده صاحب المحل.',found:'لقيتلك دول، تحب أنهي واحد؟'};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const css=document.createElement('style');css.textContent=`
 #vOv .sheet{display:flex;flex-direction:column;gap:12px;max-height:94svh;text-align:center}
@@ -33,7 +33,7 @@ document.body.insertAdjacentHTML('beforeend',`<button class="v-fab" id="vFab">${
 <form class="v-f" id="vF"><input id="vT" autocomplete="off" aria-label="اكتب بدل ما تتكلم" placeholder="أو اكتب هنا"><button>ابعت</button></form></div></div>`);
 $('vOv').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{stop();closeOv('vOv')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
-let st='items',pend=[],notes=[],cur=null,run=0,rec=null,canMic=!!SR,misses=0,digits='',hist={},alt=0,lastQ=null,pre=null,offer=null,lastId='',fast=0;
+let st='items',pend=[],notes=[],cur=null,run=0,rec=null,canMic=!!SR,misses=0,digits='',hist={},alt=0,lastQ=null,pre=null,offer=null,lastId='',fast=0,found=[],fq='';
 const NK='al_vn';try{notes=JSON.parse(localStorage.getItem(NK))||[]}catch(e){}
 const live=()=>{notes=notes.filter(n=>n.k==null?cart.length:cart.some(c=>c.id.startsWith(`${n.k}|${n.i}|`))||pend.some(x=>x.k===n.k&&x.i===n.i));try{localStorage.setItem(NK,JSON.stringify(notes))}catch(e){}return [...new Set(notes.map(n=>(n.name?n.name+': ':'')+n.t))]};
 // ===== الصوت =====
@@ -133,9 +133,24 @@ function order(t){
  if(r.off.length){st='items';q_(['more'],T.more);return true}
  return false}
 // أسئلة الزبون: نجاوب وبعدين نرجع للسؤال اللي كنا فيه
+// كلام برّه الأكل: صاحب المحل، أو «إنتي مين»، أو أي سؤال عام
+const OWN=/ (ال)?(بشار|يسار|بسار) /,ME=/ (انت|انتي|انتو) (مين|ايه|انسان\S*|بنت|روبوت|حقيقيه?|بني ادم\S*) | (مين|اللي) (\S+ )?(عملك|صنعك|صممك|برمجك|عاملك) | (ذكاء|روبوت|شات|بلال|اسمك) /,
+ GEN=/ (مين|ليه|ازاي|ايه|امتي|هل|يعني|تعرف\S*|اشرح\S*|احكي\S*|رايك|ماتش|الجو|الطقس|الساعه|النهارده|نكته|غني\S*) /,FOOD=/ (عند\S*|فيه|منيو|المنيو|اكل|الاكل|اكله|صنف|اصناف|طلب\S*|سعر\S*|بكام|حاجه|سندوتش\S*|عيش|صوص\S*|احسن|تنصح\S*|ترشح\S*|الفرق|حجم|وزن|توصيل|التوصيل) /;
+function talk(t){const n=' '+P.norm(t)+' ';if(ME.test(n))return 'ai';if(P.parse(t).items.length||st==='size'&&P.size(t,cur.opts))return '';
+ return OWN.test(n)&&!/ (انا|اسمي|معاك) /.test(n)?'owner':GEN.test(n)&&!FOOD.test(n)&&!P.ask(t)?'ai':''}
+// «دوّري على كبدة»: بحث في المنيو بالصوت
+const SEEK=/ (دور\S*|سيرش|سرش|ابحث\S*|بحث|فتش\S*|وريني|وريلي|اعرض\S*)( لي| لنا)?( على| علي| عن| في)? /;
+function seek(t){const n=' '+P.norm(t)+' ';if(!SEEK.test(n))return false;
+ const w=n.replace(SEEK,' ').split(' ').filter(x=>x&&!/^(ممكن|عايز|عايزه|لو|سمحت|المنيو|منيو|الاصناف|اصناف|كل|انواع|في|علي|عن|لي|حاجه|فيها|اللي|كده)$/.test(x)).map(x=>x.replace(/^(وال|بال|ال)(?=.{3})/,'').replace(/(ات|ه)$/,''));
+ if(!w.length){st='menu';q_(['menu'],T.menu);return true}
+ const nm=P.ITEMS.map(x=>({x,n:' '+P.norm(S[x.k].t+' '+full_(x.k,x.name))+' '}));
+ found=nm.filter(o=>w.every(q=>o.n.includes(q))).map(o=>o.x);if(!found.length)return false;
+ fq=w.join(' ');st='find';q_(['found'],T.found);return true}
 function answer(t){
+ const back=(ids,text)=>{const b=lastQ&&st!=='items'&&st!=='find'?lastQ:cart.length?{ids:['more'],text:T.more}:{ids:['go'],text:T.go};say([...ids,...b.ids],text+' '+b.text);return true};
+ const w=talk(t);if(w)return back([w],T[w]);
+ if(['items','offer','menu','find'].includes(st)&&seek(t))return true;
  const k=P.ask(t);if(!k)return false;
- const back=(ids,text)=>{const b=lastQ&&st!=='items'?lastQ:{ids:['more'],text:T.more};say([...ids,...b.ids],text+' '+b.text);return true};
  if(k==='cancel'){if(!cart.length&&!pend.length)return false;cart.length=0;pend=[];added=[];saved();st='items';hist={};q_(['canceled'],T.canceled);return true}
  if(k==='fee')return back(['fee',...money(DELIV)],`${T.fee} ${DELIV} جنيه.`);
  if(k==='where')return back(['where'],T.where);
@@ -192,6 +207,7 @@ function draw(){
  else if(st==='item')P.list(cur.cat).forEach(x=>b(esc(x.name),()=>{pend[0]=P.pickItem(x.k,x.i,(cur.ws||[]).join(' '),cur.q);flow()}));
  else if(st==='menu')[['سندوتشات','سندوتش'],['كريب','كريب'],['حواوشي','حواوشي'],['وجبات','وجبه'],['مكرونة','مكرونه'],['أرز','ارز'],['بطاطس','باكت'],['ورق','ورقه'],['بالكيلو','ميزان'],['سلطات','سلطه']].forEach(([n,c])=>b(n,()=>{pend=[{q:1,ask:'item',cat:c}];flow()}));
  else if(st==='offer'){(offer.ask==='size'?offer.opts:[]).forEach(o=>b(`${esc(o.l)}<b>${o.price} ج</b>`,()=>{pend.push({...offer,ask:0,o});flow()}));if(offer.ask!=='size')b('أيوه، ضيفه',()=>{pend.push(offer);flow()},1);b('لا',()=>{offer=null;st='items';q_(['more'],T.more)})}
+ else if(st==='find'){found.slice(0,24).forEach(x=>b(`${esc(full_(x.k,x.name))}<b>${from(x.k,x.i)}</b>`,()=>{pend=[P.pickItem(x.k,x.i,'',1)];flow()}));b('اعرضهم في المنيو',()=>{stop();closeOv('vOv');const l=fq.split(' ').sort((a,b)=>b.length-a.length)[0].replace(/[هي]$/,'');$('q').value=l;filter(l);$('q').scrollIntoView({block:'start'})},1)}
  else if(st==='mode'){b(`توصيل<b>${DELIV} ج</b>`,()=>setMode('delivery'));b('هستلم من المطعم',()=>setMode('pickup'))}
  else if(st==='confirm'){b('أيوه، ابعت على واتساب',send,1);b('أعدّل',()=>{st='edit';say(['edit'],T.edit)})}
  else if(st==='edit'){b('أزوّد صنف',()=>{st='items';q_(['go'],T.go)});[['العنوان','addr'],['الاسم','name'],['الرقم','phone']].forEach(([t,f])=>{if(f!=='addr'||mode==='delivery')b(t,()=>{info[f]='';checkout()})});b('خلاص، كمّل',checkout,1)}
