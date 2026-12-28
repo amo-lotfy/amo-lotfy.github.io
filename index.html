@@ -824,6 +824,7 @@ function sendOrder(){
  if(dl)L.push('━━━━━━━━━━',`🧾 الطلبات: ${t} ج`,`🛵 التوصيل: ${dl} ج`);
  L.push('━━━━━━━━━━',`💰 *الإجمالي: ${t+dl} ج*${day?' + أصناف بسعر اليوم':''}`,'',`👤 الاسم: ${info.name}`,`📞 الموبايل: ${info.phone}`,dl?`🛵 توصيل (داخل 15 مايو)\n📍 العنوان: ${info.addr}`:'🏪 استلام من المطعم');
  if(note)L.push(`📝 ملاحظات: ${note}`);
+ const cl=window.callLog&&note.includes('مكالمة من الموقع')?callLog():'';if(cl)L.push('','📞 سجل المكالمة (كلام الزبون):',cl);
  const url=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(L.join('\n'))}`;
  countOrder();cart=[];save();sync();closeOv('cartOv');toast('كمّل الإرسال من واتساب');
  setTimeout(()=>{location.href=url},300);
