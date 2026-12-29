@@ -961,7 +961,7 @@ if(KTEST||kIn(cairoDay()))(()=>{
 AZM($('azm'));
 // ===== «اطلب بصوتك» =====
 // true = يظهر لكل الزباين. false = للتجربة بس من اللينك: ?mic=1
-const MIC_ON=false;
+const MIC_ON=true;
 if(MIC_ON||new URLSearchParams(location.search).get('mic')==='1')['voice-parse','voice-chars','voice'].forEach(f=>{const e=document.createElement('script');e.async=false;e.src=`assets/${f}.js?v=9`;document.body.append(e)});
 // ===== search & tabs =====
 function filter(q){q=q.trim().toLowerCase();let any=false;
