@@ -54,8 +54,8 @@ const live=()=>{notes=notes.filter(n=>n.k==null?cart.length:cart.some(c=>c.id.st
 const au=new Audio(),blobs={};let man={};
 const SIL='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';let unl=0;
 const unlock=()=>{if(unl)return;unl=1;au.onended=au.onerror=au.onpause=null;au.src=SIL;const p=au.play();p&&p.catch(()=>{unl=0})};
-const manReady=fetch('assets/voice/index.json?v=5').then(r=>r.json()).then(j=>{man=j}).catch(()=>{});
-const clip=id=>blobs[id]||(blobs[id]=fetch('assets/voice/'+id+'.mp3?v=5').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[id];return null}));
+const manReady=fetch('assets/voice/index.json?v=6').then(r=>r.json()).then(j=>{man=j}).catch(()=>{});
+const clip=id=>blobs[id]||(blobs[id]=fetch('assets/voice/'+id+'.mp3?v=6').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>{delete blobs[id];return null}));
 const has=id=>man.c&&man.c.includes(id);
 function playOne(id){return new Promise(async ok=>{const u=has(id)&&await clip(id);if(!u)return ok();let d=0;const fin=()=>{if(!d){d=1;clearTimeout(t);ok()}};const t=setTimeout(fin,9000);au.onended=au.onerror=fin;au.onpause=()=>{if(!au.ended)fin()};au.src=u;au.play().catch(fin)})}
 async function say(ids,text,next=true){
