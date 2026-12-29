@@ -962,7 +962,7 @@ AZM($('azm'));
 // ===== «اطلب بصوتك» =====
 // true = يظهر لكل الزباين. false = للتجربة بس من اللينك: ?mic=1
 const MIC_ON=false;
-if(MIC_ON||new URLSearchParams(location.search).get('mic')==='1')['voice-parse','voice-chars','voice'].forEach(f=>{const e=document.createElement('script');e.async=false;e.src=`assets/${f}.js?v=8`;document.body.append(e)});
+if(MIC_ON||new URLSearchParams(location.search).get('mic')==='1')['voice-parse','voice-chars','voice'].forEach(f=>{const e=document.createElement('script');e.async=false;e.src=`assets/${f}.js?v=9`;document.body.append(e)});
 // ===== search & tabs =====
 function filter(q){q=q.trim().toLowerCase();let any=false;
  document.querySelectorAll('.cat').forEach(c=>{let hit=0;c.querySelectorAll('.it').forEach(r=>{const ok=!q||r.dataset.s.includes(q);r.style.display=ok?'':'none';if(ok)hit++});c.style.display=hit?'':'none';if(hit)any=true});
