@@ -24,7 +24,7 @@ const css=document.createElement('style');css.textContent=`
 #vOv .sheet{max-height:none;height:100svh;border-radius:0;border:0;padding-top:calc(14px + env(safe-area-inset-top));background:radial-gradient(120% 55% at 50% 0,rgba(215,25,32,.34),transparent 70%),var(--char)}
 body:has(#vLive:not([hidden])):has(#vOv.on) .toast{display:none}
 .v-g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;flex:1;min-height:0}#vOv .sheet>[hidden],.v-g [hidden]{display:none}
-.v-live{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}.v-live .v-ls{flex:0 1 auto}.v-live .v-f{margin-top:auto}
+.v-live{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}.v-live>*{flex:none}.v-live .v-ls{flex:0 1 auto;min-height:92px}.v-live{overflow:auto}.v-live .v-f{margin-top:auto}
 .v-av{width:128px;height:128px;border-radius:50%;box-shadow:0 0 0 3px var(--gold)}.v-av.ring{animation:vr 1.4s infinite}
 @keyframes vr{0%{box-shadow:0 0 0 3px var(--gold),0 0 0 3px rgba(242,181,60,.5)}100%{box-shadow:0 0 0 3px var(--gold),0 0 0 44px rgba(242,181,60,0)}}
 .v-g h3{font:400 2rem/1.1 Lalezar,Tajawal;color:var(--gold)}.v-g p{color:var(--mute);font-weight:700;max-width:330px;line-height:1.6}
@@ -94,7 +94,9 @@ function best(a){if(st!=='items'&&st!=='edit')return st==='phone'?a.find(x=>P.ph
 // ===== المحادثة =====
 const PRE={sand:'سندوتش',fried:'سندوتش',amix:'ميكس',crepe:'كريب',cmix:'كريب'},full_=(k,n)=>PRE[k]&&!n.includes('كريب')?PRE[k]+' '+n:n;
 const KG=l=>l==='كيلو'?l:l+' كيلو';
-const label=x=>x.k==='scale'&&x.o.l?(x.q>1?x.q+' × ':'')+KG(x.o.l)+' '+x.name:(x.q>1?x.q+' ':'')+full_(x.k,x.name)+(x.o&&x.o.l?' '+x.o.l:'');
+// «ميكس برجر» حجمه اسمه «ميكس»: مايتقالش مرتين
+const sz=x=>x.o&&x.o.l&&!(' '+full_(x.k,x.name)+' ').includes(' '+x.o.l+' ')?x.o.l:'';
+const label=x=>x.k==='scale'&&x.o.l?(x.q>1?x.q+' × ':'')+KG(x.o.l)+' '+x.name:(x.q>1?x.q+' ':'')+full_(x.k,x.name)+(sz(x)?' '+sz(x):'');
 const sizeId=o=>{const l=o.map(x=>x.l).join();return l.includes('بلدي')&&l.includes('فينو')?'sz_bread':l==='صغير,وسط,كبير'?'sz_smc':l==='عادي,مخصوص'?'sz_norm':l.includes('كيلو')?'sz_scale':'sz_any'};
 let added=[];
 function put(x){addItem(x.k,x.i,x.o,x.q);lastId=`${x.k}|${x.i}|${x.o.l}`;added.push(x)}
@@ -110,7 +112,7 @@ function flow(){ // يخلّص الأصناف اللي ناقصها سؤال، �
  const a=added;added=[];
  if(!a.length)return fast&&cart.length?(fast=0,checkout()):q_(['more'],T.more);
  const ok=alt++%2?'ok2':'ok',ids=[];let full=a.length<=3;
- a.forEach(x=>{const n=key(x),z=x.o.l&&(man.z||{})[x.o.l];if(!n||x.o.l&&!z||x.q>10||(x.q>1&&!has('q'+x.q)))full=false;else{if(x.q>1)ids.push('q'+x.q);if(x.k==='scale'&&z)ids.push(z,n);else{ids.push(n);if(z)ids.push(z)}}});
+ a.forEach(x=>{const n=key(x),z=sz(x)&&(man.z||{})[sz(x)];if(!n||sz(x)&&!z||x.q>10||(x.q>1&&!has('q'+x.q)))full=false;else{if(x.q>1)ids.push('q'+x.q);if(x.k==='scale'&&z)ids.push(z,n);else{ids.push(n);if(z)ids.push(z)}}});
  const day=a.some(x=>x.o.price==null)?' (بسعر اليوم، والمطعم هيأكدلك السعر)':'',tx=`${T[ok]} ${a.map(label).join('، ')}${day}.`;
  if(fast){fast=0;if(full)pre={id:ok,text:tx},checkout(ids);else pre={id:'ok',text:tx},checkout();return}
  q_(full?[ok,...ids,'more']:['okgen'],tx+' '+T.more)}
@@ -183,7 +185,7 @@ function answer(t){
  offer=x;st='offer';
  const l=x.ask==='size'?x.opts.map(o=>`${o.l} ${o.price} ج`):x.ask==='cat'?x.ch.map(c=>c.name+' '+from(c.k,c.i)):x.ask==='item'?P.list(x.cat).map(c=>c.name+' '+from(c.k,c.i)):0;
  if(l)q_(['prices','offer'],`${x.name?full_(x.k,x.name)+': ':''}${l.join('، ')}. ${T.offer}`);
- else{const m=x.o.price==null?['day']:money(x.o.price);q_([key(x),(man.z||{})[x.o.l],...m,'offer'].filter(Boolean),`${full_(x.k,x.name)}${x.o.l?' '+x.o.l:''} ${x.o.price==null?'بسعر اليوم':'بـ '+x.o.price+' جنيه'}. ${T.offer}`)}
+ else{const m=x.o.price==null?['day']:money(x.o.price);q_([key(x),(man.z||{})[sz(x)],...m,'offer'].filter(Boolean),`${full_(x.k,x.name)}${sz(x)?' '+sz(x):''} ${x.o.price==null?'بسعر اليوم':'بـ '+x.o.price+' جنيه'}. ${T.offer}`)}
  return true}
 const from=(k,i)=>{const o=P.ITEMS.find(a=>a.k===k&&a.i===i).opts;return o[0].price==null?'بسعر اليوم':(o.length>1?'من ':'')+Math.min(...o.map(x=>x.price))+' ج'};
 function hear(t){

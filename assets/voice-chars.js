@@ -17,7 +17,7 @@ const of=(k,name='',opt='')=>{const n=name+' '+opt;
 // لسه ما اختارش صنف محدد: الشخصية من الكلام نفسه
 const W=[['hawa',/حواوشي/],['crepe',/كريب/],['pasta',/مكرون/],['rice',/ارز|أرز/],['salad',/سلط/],['fries',/بطاطس|باكت/],['shrimp',/جمبري|سبيط|سمك|كابوريا/],['burger',/برجر/],['chick',/فراخ|بانيه|زنجر|استربس|شيش/],['kofta',/كفته|كباب|ميزان|وجبه|ورقه/],['fino',/سندوتش|كبده|سجق|فينو/]];
 const word=t=>(W.find(w=>w[1].test(t))||[''])[0];
-const css=`.v-mic{position:relative;width:clamp(150px,27svh,230px);height:clamp(150px,27svh,230px);background:none!important;border-radius:50%;margin:0 auto;flex:none;animation:none!important;isolation:isolate}
+const css=`.v-mic{position:relative;width:clamp(120px,25svh,230px);height:clamp(120px,25svh,230px);background:none!important;border-radius:50%;margin:0 auto;flex:none;animation:none!important;isolation:isolate}
 .v-mic>svg.c{width:100%;height:100%;overflow:visible;position:relative;z-index:1}
 .v-mic::before,.v-mic::after{content:'';position:absolute;border-radius:50%;z-index:-1}
 .v-mic::before{inset:3%;background:radial-gradient(circle,rgba(255,170,60,.5),rgba(215,25,32,.22) 46%,transparent 70%);transition:background .4s;animation:cg 3.4s ease-in-out infinite}
